@@ -1,0 +1,185 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>Silent Signals</title>
+<meta name="claude:search" content="Silent Signals is a bilingual Arabic and English sign language learning platform. Learners study levels and lessons, take quizzes and sign challenges, and track progress. Admins manage content and view reports.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef4f4;--card:#fff;--ink:#102a33;--mute:#47626b;--main:#0b6670;--on:#fff;--hi:#ffc83d;--line:#c5d8da;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1d23;--card:#142b33;--ink:#e8f3f3;--mute:#a6c0c5;--main:#6fd0d6;--on:#06232a;--line:#2b4b54;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0c1d23;--card:#142b33;--ink:#e8f3f3;--mute:#a6c0c5;--main:#6fd0d6;--on:#06232a;--line:#2b4b54;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
+header,main{max-width:900px;margin:auto;padding:12px 16px}header,nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}
+button,input,select{font:inherit;border-radius:10px;border:1px solid var(--line);padding:8px 14px;background:var(--card);color:var(--ink);max-width:100%}
+button{cursor:pointer}.p{background:var(--main);color:var(--on);border-color:var(--main)}:focus-visible{outline:3px solid var(--hi)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.grid .card{margin:0}
+.sign{font-size:110px;text-align:center;line-height:1.3;background:var(--hi);color:#102a33;border-radius:16px}.sign img,.sign video{max-width:100%;max-height:300px}
+progress{width:100%;accent-color:var(--main)}small{color:var(--mute)}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:8px;text-align:start}
+label{display:block;margin:8px 0}label input,label select{display:block;width:100%}h1,h2{line-height:1.3}
+body.admin{--main:#6b3fa0;--on:#fff}body.admin header{max-width:none;background:var(--main);color:#fff}.tile{text-align:center;margin:0}.tile *{display:block}.tile span{font-size:48px}
+</style></head><body><header></header><main></main><script>
+const $=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9),KEY='ss2';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DICT=Object.fromEntries(`Levels|Niveaux|Stufen|Livelli|Niveles
+Manage|Gérer|Verwalten|Gestisci|Gestionar
+Reports|Rapports|Berichte|Report|Informes
+My progress|Ma progression|Mein Fortschritt|I miei progressi|Mi progreso
+Log out|Déconnexion|Abmelden|Esci|Salir
+Understand without words|Comprendre sans mots|Verstehen ohne Worte|Capire senza parole|Entender sin palabras
+Name|Nom|Name|Nome|Nombre
+Email|E-mail|E-Mail|Email|Correo
+Password|Mot de passe|Passwort|Password|Contraseña
+Log in|Se connecter|Anmelden|Accedi|Entrar
+Create account|Créer un compte|Konto erstellen|Crea account|Crear cuenta
+I have an account|J’ai un compte|Ich habe ein Konto|Ho un account|Tengo cuenta
+New account|Nouveau compte|Neues Konto|Nuovo account|Cuenta nueva
+Learning levels|Niveaux d’apprentissage|Lernstufen|Livelli di studio|Niveles de aprendizaje
+Open level|Ouvrir|Öffnen|Apri|Abrir
+Lessons|Leçons|Lektionen|Lezioni|Lecciones
+Quizzes|Quiz|Quiz|Quiz|Cuestionarios
+Sign challenges|Défis de signes|Gebärden-Aufgaben|Sfide sui segni|Retos de señas
+Play|Lire|Abspielen|Riproduci|Reproducir
+Pause|Pause|Pause|Pausa|Pausa
+Replay|Rejouer|Wiederholen|Ripeti|Repetir
+Slow motion|Ralenti|Zeitlupe|Rallentatore|Cámara lenta
+Finish lesson|Terminer la leçon|Lektion beenden|Termina lezione|Terminar lección
+Your score|Votre score|Ergebnis|Punteggio|Puntuación
+Back to level|Retour|Zurück|Indietro|Volver
+What does this sign mean?|Que signifie ce signe ?|Was bedeutet diese Gebärde?|Cosa significa questo segno?|¿Qué significa esta seña?
+✅ Correct|✅ Correct|✅ Richtig|✅ Corretto|✅ Correcto
+❌ Wrong. Answer: |❌ Faux. Réponse : |❌ Falsch. Antwort: |❌ Sbagliato. Risposta: |❌ Incorrecto. Respuesta: 
+Next|Suivant|Weiter|Avanti|Siguiente
+Save|Enregistrer|Speichern|Salva|Guardar
+Cancel|Annuler|Abbrechen|Annulla|Cancelar
++ Add|+ Ajouter|+ Hinzufügen|+ Aggiungi|+ Añadir
+Edit|Modifier|Bearbeiten|Modifica|Editar
+Delete|Supprimer|Löschen|Elimina|Eliminar
+Dashboard|Tableau de bord|Übersicht|Pannello|Panel
+Videos|Vidéos|Videos|Video|Vídeos
+No video yet. The admin needs to upload it.|Pas encore de vidéo.|Noch kein Video.|Nessun video.|Aún no hay vídeo.
+Beginner|Débutant|Anfänger|Principiante|Principiante
+Elementary|Élémentaire|Grundstufe|Elementare|Elemental
+Intermediate|Intermédiaire|Mittelstufe|Intermedio|Intermedio
+Hello|Bonjour|Hallo|Ciao|Hola
+Thank you|Merci|Danke|Grazie|Gracias
+Please|S’il vous plaît|Bitte|Per favore|Por favor
+I love you|Je t’aime|Ich liebe dich|Ti amo|Te quiero
+Yes|Oui|Ja|Sì|Sí
+No|Non|Nein|No|No
+Sorry|Désolé|Entschuldigung|Scusa|Lo siento
+Help|Aide|Hilfe|Aiuto|Ayuda
+Water|Eau|Wasser|Acqua|Agua
+Eat|Manger|Essen|Mangiare|Comer
+Mother|Mère|Mutter|Madre|Madre
+Father|Père|Vater|Padre|Padre`.split('\n').map(l=>{const[k,...v]=l.split('|');return[k,v]})),UI={ar:'العربية',en:'English',fr:'Français',de:'Deutsch',it:'Italiano',es:'Español'},AR={};
+let sl;
+let db,me=null,lang='ar',timer,last=Date.now(),msg='';
+const T=(a,e)=>lang=='ar'?a:lang=='en'?e:(DICT[e]?.[['fr','de','it','es'].indexOf(lang)]||e),word=x=>x[lang]||T(x.ar,x.en)||x.en||x.name,N=x=>esc(word(x)),tr=w=>T(AR[w]||w,w);
+let store;const idb=()=>store||(store=new Promise((ok,no)=>{const r=indexedDB.open('ssmedia',1);r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onsuccess=()=>ok(r.result);r.onerror=no}));
+async function putFile(f){const data=await new Promise(r=>{const x=new FileReader;x.onload=()=>r(x.result);x.readAsDataURL(f)}),k=(f.type.startsWith('video')?'v':'i')+uid(),d=await idb();await new Promise((ok,no)=>{const t=d.transaction('m','readwrite');t.objectStore('m').put(data,k);t.oncomplete=ok;t.onabort=t.onerror=no});return k}
+new MutationObserver(()=>document.querySelectorAll('[data-m]').forEach(async el=>{const k=el.dataset.m;el.removeAttribute('data-m');try{const d=await idb(),r=d.transaction('m').objectStore('m').get(k);r.onsuccess=()=>{if(!r.result)return;el.src=r.result;if(el.tagName=='VIDEO'&&el.closest('#stage')){el.playbackRate=+$('#stage').dataset.rate||1;el.play().catch(()=>{})}}}catch{}})).observe(document.body,{childList:true,subtree:true});
+const lv=()=>by('levels','slangId',sl);
+function inSl(t,x){if(t=='users'||t=='slangs')return true;if(x.slangId)return x.slangId==sl;const[k,p]=x.levelId?['levelId','levels']:x.quizId?['quizId','quizzes']:['challengeId','challenges'],par=find(p,x[k]);return!!par&&inSl(p,par)}
+const yt=s=>{const g=find('slangs',s.slangId);return g?`<p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(g.en.replace(' Sign Language','')+' sign language '+s.en)}" target=_blank rel=noopener>▶ ${T('ابحث عن فيديو الإشارة على YouTube','Search YouTube for this sign')}</a></p>`:''};
+const FACTS={all:[['Is sign language the same in every country?','هل لغة الإشارة واحدة في كل الدول؟','No|Yes','لا|نعم']],
+Egyptian:[['What besides the hands carries grammar in sign language?','ما الذي يحمل قواعد اللغة بجانب اليدين؟','Facial expressions|Voice volume|Written letters','تعبيرات الوجه|ارتفاع الصوت|الحروف المكتوبة'],['Are Egyptian Sign Language and ASL the same language?','هل المصرية والأمريكية نفس اللغة؟','They are different|They are identical|Only the accent differs','لغتان مختلفتان|متطابقتان|الفرق في اللهجة فقط']],
+ASL:[['ASL is historically related most closely to which?','الأمريكية مرتبطة تاريخياً بأي لغة أكثر؟','French Sign Language|British Sign Language|Egyptian Sign Language','الفرنسية|البريطانية|المصرية'],['The ASL manual alphabet mainly uses','أبجدية ASL اليدوية تستخدم غالباً','One hand|Two hands|The face','يد واحدة|يدين|الوجه']],
+BSL:[['The BSL manual alphabet mainly uses','أبجدية BSL اليدوية تستخدم غالباً','Two hands|One hand|The face','يدين|يد واحدة|الوجه'],['Which year was the British Sign Language Act passed?','في أي سنة صدر قانون لغة الإشارة البريطانية؟','2022|1990|2005','2022|1990|2005']],
+LSF:[['What does LSF stand for?','ماذا يعني اختصار LSF؟','Langue des signes française|Lingua dei segni|Lengua de signos','Langue des signes française|Lingua dei segni|Lengua de signos'],['In which year did French law recognise LSF?','في أي سنة اعترف القانون الفرنسي بها؟','2005|1975|2020','2005|1975|2020']],
+DGS:[['What does DGS stand for?','ماذا يعني اختصار DGS؟','Deutsche Gebärdensprache|Dutch Gesture System|Deaf Global Signs','Deutsche Gebärdensprache|Dutch Gesture System|Deaf Global Signs'],['In which year did German law recognise DGS?','في أي سنة اعترف القانون الألماني بها؟','2002|1985|2019','2002|1985|2019']],
+LIS:[['What does LIS stand for?','ماذا يعني اختصار LIS؟','Lingua dei segni italiana|Lingua internazionale dei segni|Lettura italiana semplice','Lingua dei segni italiana|Lingua internazionale dei segni|Lettura italiana semplice'],['In which year did Italy officially recognise LIS?','في أي سنة اعترفت إيطاليا بها رسمياً؟','2021|1995|2008','2021|1995|2008']],
+LSE:[['What does LSE stand for?','ماذا يعني اختصار LSE؟','Lengua de signos española|Lengua simple escrita|Lectura de señas europea','Lengua de signos española|Lengua simple escrita|Lectura de señas europea'],['In which year did Spanish law recognise LSE?','في أي سنة اعترف القانون الإسباني بها؟','2007|1980|2018','2007|1980|2018']]};
+function facts(){for(const f of Object.values(FACTS).flat()){const a=f[3].split('|');f[2].split('|').forEach((w,i)=>AR[w]??=a[i])}if(db.v3)return;
+ for(const g of db.slangs){const key=Object.keys(FACTS).find(k=>g.en.includes(k)),l=db.levels.find(x=>x.slangId==g.id);if(!key||!l)continue;const q=uid();db.quizzes.push({id:q,levelId:l.id,ar:'معلومات عن اللغة',en:'About this sign language'});
+  for(const[en,ar,o]of[...FACTS.all,...FACTS[key]])db.questions.push({id:uid(),quizId:q,signId:'',ar,en,options:o,correct:o.split('|')[0]})}
+ db.v3=1;save()}
+const usable=q=>{if(!q.signId)return true;const s=find('signs',q.signId);return!!s&&!!(s.media||s.how_en)};
+async function hash(p,salt){const s=salt+p;if(!crypto.subtle){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return 'x'+h}
+ const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function mkUser(name,email,pw,role){const salt=uid()+uid();return{id:uid(),name,email,role,salt,hash:await hash(pw,salt)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{msg=T('مساحة التخزين ممتلئة','Storage is full');return false}}
+async function seed(){const d={users:[await mkUser('Admin','admin@silent.test','Admin@123','admin'),await mkUser('Learner','learner@silent.test','Learner@123','learner')],levels:[],lessons:[],signs:[],quizzes:[],questions:[],challenges:[],tasks:[],rec:{}};
+ const S=[['مبتدئ','Beginner','التحيات','Greetings',[['👋','مرحبا','Hello','Flat hand moves outward from the forehead','يد مفرودة تتحرك للخارج من الجبهة'],['🙏','شكرا','Thank you','Flat hand moves forward from the chin','يد مفرودة تتحرك للأمام من الذقن'],['🤲','من فضلك','Please','Flat hand circles on the chest','يد مفرودة تعمل دائرة على الصدر'],['🤟','أحبك','I love you','Thumb, index and little finger extended','افرد الإبهام والسبابة والخنصر']]],
+ ['أساسي','Elementary','الردود','Responses',[['✊','نعم','Yes','Fist nods up and down','قبضة تتحرك لأعلى وأسفل'],['🤏','لا','No','Index and middle fingers tap the thumb','السبابة والوسطى تلمسان الإبهام'],['😔','آسف','Sorry','Fist circles on the chest','قبضة تعمل دائرة على الصدر'],['🆘','مساعدة','Help','Thumbs-up fist on a flat palm, lifted together','قبضة بإبهام لأعلى فوق الكف وترفعهما']]],
+ ['متوسط','Intermediate','الحياة اليومية','Daily life',[['💧','ماء','Water','W handshape taps the chin','شكل حرف W يلمس الذقن'],['🍽️','أكل','Eat','Bunched fingers tap the mouth','أصابع مضمومة تلمس الفم'],['👩','أم','Mother','Open hand, thumb on the chin','يد مفتوحة والإبهام على الذقن'],['👨','أب','Father','Open hand, thumb on the forehead','يد مفتوحة والإبهام على الجبهة']]]];
+ d.slangs=[['لغة الإشارة المصرية','Egyptian Sign Language'],['لغة الإشارة الأمريكية (ASL)','American (ASL)'],['لغة الإشارة البريطانية (BSL)','British (BSL)'],['لغة الإشارة الفرنسية (LSF)','French (LSF)'],['لغة الإشارة الألمانية (DGS)','German (DGS)'],['لغة الإشارة الإيطالية (LIS)','Italian (LIS)'],['لغة الإشارة الإسبانية (LSE)','Spanish (LSE)']].map(([ar,en])=>({id:uid(),ar,en}));
+ for(const g of d.slangs){const asl=g.en.includes('ASL');for(const [la,le,ta,te,signs] of S){const l=uid(),q=uid(),c=uid(),words=signs.map(x=>x[2]);d.levels.push({id:l,slangId:g.id,ar:la,en:le,desc_ar:'إشارات '+ta,desc_en:te+' signs'});
+  const ids=signs.map(([icon,ar,en,how_en,how_ar])=>{AR[en]=ar;const id=uid();d.signs.push({id,slangId:g.id,icon:asl?icon:'🎬',ar,en,how_ar:asl?how_ar:'',how_en:asl?how_en:'',media:''});return id});
+  d.lessons.push({id:uid(),levelId:l,ar:ta,en:te,signIds:ids.join(','),media:''});d.quizzes.push({id:q,levelId:l,ar:'اختبار '+ta,en:te+' quiz'});d.challenges.push({id:c,levelId:l,ar:'تحدي '+ta,en:te+' challenge'});
+  signs.forEach((s,i)=>{d.questions.push({id:uid(),quizId:q,signId:asl?'':ids[i],ar:asl?'ما الإشارة التي وصفها: '+s[4]+'؟':'ما معنى هذه الإشارة؟',en:asl?'Which sign is this: '+s[3]+'?':'What does this sign mean?',options:words.join('|'),correct:words[i]});d.tasks.push({id:uid(),challengeId:c,signId:ids[i]})})}}
+ return d}
+const find=(t,id)=>db[t].find(x=>x.id==id),by=(t,k,v)=>db[t].filter(x=>x[k]==v);
+const rec=(u,l)=>db.rec[u+':'+l]||(db.rec[u+':'+l]={done:[],quiz:{},ch:{}});
+function pct(u,l){const r=db.rec[u+':'+l]||{done:[],quiz:{},ch:{}},ls=by('lessons','levelId',l),q=by('quizzes','levelId',l),c=by('challenges','levelId',l),n=ls.length+q.length+c.length;
+ return n?Math.round(100*(ls.filter(x=>r.done.includes(x.id)).length+q.filter(x=>x.id in r.quiz).length+c.filter(x=>x.id in r.ch).length)/n):0}
+const bar=(u,l)=>`<progress max=100 value=${pct(u,l)}></progress><small>${pct(u,l)}%</small>`;
+const media=(m,icon)=>!m?icon:m[0]=='v'?`<video data-m="${esc(m)}" controls playsinline muted loop></video>`:`<img data-m="${esc(m)}" alt="">`;
+const btn=(t,a,c='')=>`<button class="${c}" data-a="${esc(a)}">${t}</button>`;
+let view=['home'];
+function go(...v){clearInterval(timer);view=v;msg='';render()}
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';
+ const adm=me?.role=='admin';document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';document.body.className=adm?'admin':'';if(!find('slangs',sl))sl=db.slangs[0]?.id;
+ $('header').innerHTML=`<strong>🤟 Silent Signals ${adm?'· '+T('الإدارة','Manage'):''}</strong><nav><select id=ui aria-label=Language>${Object.entries(UI).map(([k,v])=>`<option value=${k} ${k==lang?'selected':''}>${v}</option>`).join('')}</select>${me?`<select id=sl aria-label="Sign language">${db.slangs.map(g=>`<option value="${g.id}" ${g.id==sl?'selected':''}>${N(g)}</option>`).join('')}</select>`:''}${me?btn(T('المستويات','Levels'),'home')+(me.role=='admin'?btn(T('لوحة التحكم','Dashboard'),'dash')+btn(T('الفيديوهات','Videos'),'videos')+btn(T('الإدارة','Manage'),'admin:quizzes')+btn(T('التقارير','Reports'),'reports'):btn(T('تقدمي','My progress'),'progress'))+btn(T('خروج','Log out'),'logout'):''}</nav>`;
+ const m=$('main');let[p,a]=view;if(!me&&p!='register')p='login';if(me&&me.role!='admin'&&(p=='admin'||p=='reports'||p=='edit'||p=='dash'||p=='videos'))p='home';
+ let h='';
+ if(p=='login'||p=='register'){const r=p=='register';h=`<h1>${T('افهم من غير كلام','Understand without words')}</h1><form class=card data-f="${p}" novalidate>${r?`<label>${T('الاسم','Name')}<input name=name></label>`:''}<label>${T('البريد الإلكتروني','Email')}<input name=email type=email></label><label>${T('كلمة المرور','Password')}<input name=pw type=password></label><button class=p>${r?T('إنشاء حساب','Create account'):T('دخول','Log in')}</button> ${btn(r?T('لدي حساب','I have an account'):T('حساب جديد','New account'),r?'login':'register')}</form>`}
+ else if(p=='dash')h=`<h1>${T('لوحة التحكم','Dashboard')}</h1><div class=grid>${[['videos','🎬',T('الفيديوهات','Videos'),db.signs.filter(x=>inSl('signs',x)&&x.media).length],['admin:quizzes','📝',T('الاختبارات','Quizzes'),db.quizzes.filter(x=>inSl('quizzes',x)).length],['admin:challenges','🏆',T('تحديات الإشارة','Sign challenges'),db.challenges.filter(x=>inSl('challenges',x)).length],['admin:levels','📚',T('المستويات','Levels'),lv().length],['admin:slangs','🌍',T('لغات الإشارة','Sign languages'),db.slangs.length],['reports','📊',T('التقارير','Reports'),by('users','role','learner').length]].map(([a,i,t,n])=>`<button class="card tile" data-a="${a}"><span>${i}</span><b>${t}</b><small>${n}</small></button>`).join('')}</div>`;
+ else if(p=='videos')h=`<h1>${T('الفيديوهات','Videos')}</h1><p><a href="https://spreadthesign.com" target=_blank rel=noopener>Spread the Sign</a></p><div class=grid>${['signs','lessons'].map(t=>db[t].filter(x=>inSl(t,x)).map(x=>`<div class=card><b>${N(x)}</b><div class=sign>${media(x.media,t=='signs'?'🎬':'📚')}</div>${t=='signs'?yt(x):''}<label>${T('ارفع فيديو أو صورة','Upload video or image')}<input type=file accept="video/*,image/*" data-up="${t}:${x.id}"></label></div>`).join('')).join('')}</div>`;
+ else if(p=='home')h=`<h1>${T('المستويات','Learning levels')}</h1><div class=grid>${lv().map(l=>`<div class=card><h2>${N(l)}</h2><p>${esc(l['desc_'+lang]||l.desc_en)}</p>${me.role=='learner'?bar(me.id,l.id):''}<p>${btn(T('افتح المستوى','Open level'),'level:'+l.id,'p')}</p></div>`).join('')}</div>`;
+ else if(p=='level'){const l=find('levels',a),list=(t,v,title)=>`<div class=card><h2>${title}</h2><div class=row>${by(t,'levelId',a).map(x=>btn(N(x),v+':'+x.id)).join('')||'—'}</div></div>`;
+  h=`<h1>${N(l)}</h1>${list('lessons','lesson',T('الدروس','Lessons'))}${list('quizzes','quiz',T('الاختبارات','Quizzes'))}${list('challenges','play',T('تحديات الإشارة','Sign challenges'))}`}
+ else if(p=='lesson'){const l=find('lessons',a),ss=String(l.signIds).split(',').map(i=>find('signs',i.trim())).filter(Boolean);
+  h=`<h1>${N(l)}</h1><div class=card><div id=stage class=sign></div><h2 id=cap></h2><div class=row>${btn(T('تشغيل','Play'),'v:play','p')}${btn(T('إيقاف','Pause'),'v:pause')}${btn(T('إعادة','Replay'),'v:replay')}${btn(T('بطيء','Slow motion'),'v:slow')}</div></div><div class=grid>${ss.map(s=>`<div class=card><div class=sign>${media(s.media,esc(s.icon))}</div><b>${N(s)}</b><p>${esc(s['how_'+lang]||s.how_en||(s.media?'':T('لم يُرفع فيديو بعد','No video yet. The admin needs to upload it.')))}</p>${s.media?'':yt(s)}</div>`).join('')}</div><p>${btn(T('أنهيت الدرس','Finish lesson'),'done:'+a,'p')}</p>`;m.innerHTML=h;player(l,ss);return}
+ else if(p=='quiz'||p=='play'){run(p,a);return}
+ else if(p=='progress')h=`<h1>${T('تقدمي','My progress')}</h1>${lv().map(l=>{const r=db.rec[me.id+':'+l.id]||{quiz:{},ch:{},done:[]};const sc=o=>Object.values(o).join(' , ')||'—';return`<div class=card><h2>${N(l)}</h2>${bar(me.id,l.id)}<p>${T('دروس مكتملة','Lessons done')}: ${r.done.length} · ${T('الاختبار','Quiz')}: ${sc(r.quiz)} · ${T('التحدي','Challenge')}: ${sc(r.ch)}</p></div>`}).join('')}`;
+ else if(p=='reports')h=`<h1>${T('تقارير المتعلمين','Learner reports')}</h1><div class="card scroll"><table><tr><th>${T('المتعلم','Learner')}</th>${lv().map(l=>`<th>${N(l)}</th>`).join('')}</tr>${by('users','role','learner').map(u=>`<tr><td>${esc(u.name)}<br><small>${esc(u.email)}</small></td>${lv().map(l=>{const r=db.rec[u.id+':'+l.id];return`<td>${pct(u.id,l.id)}%<br><small>${r?esc([...Object.values(r.quiz),...Object.values(r.ch)].join(' , ')):''}</small></td>`}).join('')}</tr>`).join('')}</table></div>`;
+ else h=admin(p,a,view[2]);
+ m.innerHTML=(msg?`<p class=card role=alert>${esc(msg)}</p>`:'')+h}
+function player(l,ss){const st=$('#stage');let i=0,ms=4000;const show=()=>{const x=ss[i];if(l.media)st.innerHTML=media(l.media,'');else if(x){st.innerHTML=media(x.media,esc(x.icon));$('#cap').textContent=word(x)}};
+ st.ctl=c=>{clearInterval(timer);const v=st.querySelector('video');if(c=='pause')return v?.pause();if(c=='slow'){st.dataset.rate=st.dataset.rate=='.5'?1:'.5';ms=st.dataset.rate=='.5'?8000:4000}
+  if(v){v.playbackRate=+st.dataset.rate||1;if(c=='replay')v.currentTime=0;v.play()}if(c=='replay'){i=0;show()}if(!l.media&&ss.length)timer=setInterval(()=>{i=(i+1)%ss.length;show()},ms)};show()}
+function run(type,id){const quiz=type=='quiz',x=find(quiz?'quizzes':'challenges',id),items=by(quiz?'questions':'tasks',quiz?'quizId':'challengeId',id).filter(usable);let i=0,score=0;
+ const step=()=>{const m=$('main');if(!items.length){m.innerHTML=`<div class=card><p>${T('لم يُرفع فيديو بعد','No video yet. The admin needs to upload it.')}</p>${btn(T('رجوع للمستوى','Back to level'),'level:'+x.levelId,'p')}</div>`;return}if(i>=items.length){const res=score+'/'+items.length;if(me.role=='learner'&&items.length){rec(me.id,x.levelId)[quiz?'quiz':'ch'][id]=res;save()}
+   m.innerHTML=`<div class=card><h1>${T('نتيجتك','Your score')}: ${res}</h1>${btn(T('رجوع للمستوى','Back to level'),'level:'+x.levelId,'p')}</div>`;return}
+  const q=items[i],s=find('signs',q.signId),ans=quiz?q.correct:s.en;
+  let o=quiz?q.options.split('|'):[ans,...db.signs.filter(y=>y.id!=s?.id&&y.slangId==s?.slangId).sort(()=>Math.random()-.5).slice(0,3).map(y=>y.en)];o=o.sort(()=>Math.random()-.5);
+  m.innerHTML=`<div class=card><small>${i+1} / ${items.length}</small><h2>${quiz?esc(q[lang]||q.en):T('ما معنى هذه الإشارة؟','What does this sign mean?')}</h2>${s?`<div class=sign>${media(s.media,esc(s.icon))}</div>`:''}<p class=row id=opts></p><h2 id=fb aria-live=polite></h2></div>`;
+  for(const t of o){const b=document.createElement('button');b.textContent=tr(t);b.onclick=()=>{const ok=t==ans;if(ok)score++;$('#opts').querySelectorAll('button').forEach(z=>z.disabled=true);$('#fb').textContent=ok?T('✅ إجابة صحيحة','✅ Correct'):T('❌ خطأ، الصحيح: ','❌ Wrong. Answer: ')+tr(ans);
+    const n=document.createElement('button');n.className='p';n.textContent=T('التالي','Next');n.onclick=()=>{i++;step()};$('#fb').after(n)};$('#opts').append(b)}};step()}
+const F={users:['name','email','password','role'],slangs:['ar','en'],levels:['slangId','ar','en','desc_ar','desc_en'],lessons:['levelId','ar','en','signIds','media'],signs:['slangId','icon','ar','en','how_ar','how_en','media'],quizzes:['levelId','ar','en'],questions:['quizId','signId','ar','en','options','correct'],challenges:['levelId','ar','en'],tasks:['challengeId','signId']};
+const TAB={slangs:'لغات الإشارة',users:'المستخدمين',levels:'المستويات',lessons:'الدروس',signs:'الإشارات',quizzes:'الاختبارات',questions:'الأسئلة',challenges:'التحديات',tasks:'المهام'};
+const REF={slangId:'slangs',levelId:'levels',quizId:'quizzes',challengeId:'challenges',signId:'signs'};
+const label=x=>x?N(x):'—';
+function admin(p,t,id){if(p=='edit'){const x=find(t,id)||{};return`<h1>${T(TAB[t],t)}</h1><form class=card data-f=edit novalidate>${F[t].map(k=>{let inp;
+  if(REF[k]||k=='role'){const opts=k=='role'?['learner','admin'].map(v=>[v,v]):db[REF[k]].filter(y=>inSl(REF[k],y)).map(y=>[y.id,label(y)]);if(t=='questions'&&k=='signId')opts.unshift(['','—']);inp=`<select name=${k}>${opts.map(([v,n])=>`<option value="${v}" ${(x[k]??(k=='slangId'?sl:''))==v?'selected':''}>${n}</option>`).join('')}</select>`}
+  else if(k=='media')inp=`<input type=file name=media accept="image/*,video/*"><small>${x.media?T('يوجد ملف مرفوع','File attached'):''} (≤ 20 MB)</small>`;
+  else inp=`<input name=${k} value="${esc(x[k])}" ${k=='password'?'type=password':''}>`;
+  return`<label>${k}${k=='options'?' (a|b|c)':''}${k=='signIds'?' ('+db.signs.filter(y=>inSl('signs',y)).map(s=>s.id+'='+esc(s.en)).join(', ')+')':''}${inp}</label>`}).join('')}<button class=p>${T('حفظ','Save')}</button> ${btn(T('إلغاء','Cancel'),'admin:'+t)}</form>`}
+ return`<nav>${Object.keys(F).map(k=>btn(T(TAB[k],k),'admin:'+k,k==t?'p':'')).join('')}</nav><p>${btn(T('+ إضافة','+ Add'),'edit:'+t+':new')}</p><div class="card scroll"><table>${db[t].filter(x=>inSl(t,x)).map(x=>`<tr><td>${t=='tasks'?label(find('challenges',x.challengeId))+' / '+label(find('signs',x.signId)):N(x)}${x.email?`<br><small>${esc(x.email)} (${x.role})</small>`:''}</td><td>${btn(T('تعديل','Edit'),'edit:'+t+':'+x.id)} ${btn(T('حذف','Delete'),'del:'+t+':'+x.id)}</td></tr>`).join('')}</table></div>`}
+function remove(t,id){db[t]=db[t].filter(x=>x.id!=id);const kids={slangs:[['levels','slangId'],['signs','slangId']],levels:[['lessons','levelId'],['quizzes','levelId'],['challenges','levelId']],quizzes:[['questions','quizId']],challenges:[['tasks','challengeId']],signs:[['tasks','signId']]}[t]||[];
+ for(const[c,k]of kids)by(c,k,id).forEach(x=>remove(c,x.id));if(t=='users')Object.keys(db.rec).forEach(k=>k.startsWith(id+':')&&delete db.rec[k])}
+function session(u){me=u;last=Date.now();try{u?sessionStorage.setItem(KEY,u.id):sessionStorage.removeItem(KEY)}catch{}}
+document.onchange=async e=>{const el=e.target;if(el.id=='ui'){lang=el.value;go(...view)}else if(el.id=='sl'){sl=el.value;go(me.role=='admin'?(view[0]=='edit'?'dash':view[0]):view[0]=='progress'?'progress':'home',view[0]=='admin'?view[1]:undefined)}
+ else if(el.dataset.up&&me?.role=='admin'){const f=el.files[0],[t,id]=el.dataset.up.split(':');if(!f)return;try{if(f.size>2e7)throw 0;find(t,id).media=await putFile(f);save();render()}catch{msg=T('تعذر الرفع (الحد 20 ميجا)','Upload failed (20 MB max)');render()}}};
+document.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;e.preventDefault();const[a,x,y]=b.dataset.a.split(':');
+ if(a=='logout'){session(null);go('login')}else if(a=='v')$('#stage').ctl?.(x);
+ else if(a=='done'){const l=find('lessons',x),r=rec(me.id,l.levelId);if(!r.done.includes(x))r.done.push(x);save();go('level',l.levelId)}
+ else if(a=='del'){if(y==me.id)return;if(b.dataset.sure){remove(x,y);save();render()}else{b.dataset.sure=1;b.textContent=T('اضغط للتأكيد','Press to confirm')}}
+ else go(a,x,y)};
+document.onsubmit=async e=>{e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f)),kind=f.dataset.f;
+ const fail=(a,en)=>{msg=T(a,en);f.querySelector('[role=alert]')?.remove();f.insertAdjacentHTML('afterbegin',`<p role=alert>⚠️ ${msg}</p>`)};
+ for(const k in v)if(typeof v[k]=='string')v[k]=v[k].trim();
+ const [,t,id]=view,old=kind=='edit'?find(t,id):null;
+ if('email'in v){v.email=v.email.toLowerCase();if(kind!='login'){if(!v.name||!v.email||!(v.pw||v.password||old))return fail('أكمل كل الحقول','Fill in all fields');if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))return fail('بريد غير صالح','Invalid email');if(db.users.some(u=>u.email==v.email&&u!=old))return fail('البريد مسجل بالفعل','Email already registered')}}
+ if(kind=='login'){const u=db.users.find(u=>u.email==v.email);if(!u||u.hash!=await hash(v.pw,u.salt))return fail('البريد أو كلمة المرور غير صحيحة','Wrong email or password');session(u);return go(u.role=='admin'?'dash':'home')}
+ if(kind=='register'){const u=await mkUser(v.name,v.email,v.pw,'learner');db.users.push(u);save();session(u);return go('home')}
+ const file=v.media;delete v.media;
+ for(const k in v)if(!v[k]&&!['password','signId','how_ar','how_en'].includes(k))return fail('أكمل كل الحقول','Fill in all fields');
+ if(t=='questions'&&!v.options.split('|').includes(v.correct))return fail('الإجابة الصحيحة يجب أن تكون ضمن الاختيارات','Correct answer must be one of the options');
+ if(file?.size){if(file.size>2e7)return fail('الملف أكبر من 20 ميجا','File is over 20 MB');try{v.media=await putFile(file)}catch{return fail('مساحة التخزين ممتلئة','Storage is full')}}
+ if(t=='users'){if(old==me)v.role='admin';if(v.password){v.salt=uid()+uid();v.hash=await hash(v.password,v.salt)}delete v.password}
+ const before=JSON.stringify(db);if(old)Object.assign(old,v);else db[t].push({id:uid(),media:'',...v});
+ if(!save()){db=JSON.parse(before);me=find('users',me.id);return fail('مساحة التخزين ممتلئة','Storage is full')}go('admin',t)};
+for(const ev of['click','keydown','touchstart'])addEventListener(ev,()=>{if(me&&Date.now()-last>18e5){session(null);go('login')}last=Date.now()},true);
+setInterval(()=>{if(me&&Date.now()-last>18e5){session(null);go('login')}},3e4);
+(async()=>{try{db=JSON.parse(localStorage.getItem(KEY))}catch{}if(!db){db=await seed();save()}for(const x of db.signs)AR[x.en]??=x.ar;facts();try{me=find('users',sessionStorage.getItem(KEY))||null}catch{}render()})();
+</script></body></html>
